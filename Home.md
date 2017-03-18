@@ -1,6 +1,6 @@
 ![zulipbot header logo](https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/zulipbot.png)
 
-<h1>Welcome to the zulipbot wiki!</h1>
+<div align="center"><h2>Welcome to the zulipbot wiki!</h2></div>
 
 This wiki is designed to help you install, configure and troubleshoot issues with **zulipbot**. Please refer to the pages on the sidebar to the right if you have any questions or issues.
 
