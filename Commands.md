@@ -28,4 +28,3 @@ Assigns the commenter to an issue (or issue creator if included in an issue body
 Unassigns the commenter from an issue. Works in **issue/pull request comments**.
 
   * If `inProgressLabel` is defined in `src/config.js` and is labeled on the abandoned issue/pull request, a label with the value of `inProgressLabel` will be removed from the issue/pull request.
-
