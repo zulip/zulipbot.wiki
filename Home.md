@@ -6,5 +6,5 @@ This wiki is designed to help you install, configure and troubleshoot issues wit
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/information.png" alt="Information">
-<img src="https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/commands.png" alt="Commands"><img src="https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/configuration.png" alt="Configuration">
+<a href="https://github.com/zulip/zulipbot/wiki/Commands"><img src="https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/commands.png" alt="Commands"></a><a href="https://github.com/zulip/zulipbot/wiki/Configuration"><img src="https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/configuration.png" alt="Configuration"></a>
 </div>
