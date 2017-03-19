@@ -21,7 +21,7 @@ This is a list of the current **commands** that **zulipbot** supports.
 
 Assigns the commenter to an issue (or issue creator if included in an issue description). Works in **issue comments** and **issue descriptions**.
   
-  * Gives new contributors repository permissions based on the `addCollabPermission` object configured in `src/config.js`; either `pull`, `push`, or `admin`; if null, contributors will not be given any permissions.
+  * Gives new contributors repository permissions based on the `addCollabPermission` object configured in `src/config.js`; either `pull`, `push`, or `admin`; if undefined, contributors will not be given any permissions.
   * If `inProgressLabel` is defined in `src/config.js`, a label with the value of `inProgressLabel` will be added to the claimed issue.
   * Can be enabled/disabled by configuring the `claimEnabled` object configured in `src/config.js`.
 
