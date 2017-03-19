@@ -19,9 +19,9 @@ This is a list of the current **commands** that **zulipbot** supports.
 
 ### `@username claim`
 
-Assigns the commenter to an issue (or issue creator if included in an issue body). Works in **issue comments** and **issue descriptions**.
+Assigns the commenter to an issue (or issue creator if included in an issue description). Works in **issue comments** and **issue descriptions**.
   
-  * Gives new contributors repository permissions based on the `addCollabPermission` object
+  * Gives new contributors repository permissions based on the `addCollabPermission` object configured in `src/config.js`; either `pull`, `push`, or `admin`; if null, contributors will not be given any permissions.
   * If `inProgressLabel` is defined in `src/config.js`, a label with the value of `inProgressLabel` will be added to the claimed issue.
   * Can be enabled/disabled by configuring the `claimEnabled` object configured in `src/config.js`.
 
@@ -48,3 +48,9 @@ Removes labels from issues and pull requests. Works in **issue descriptions** an
   * Attempts to remove invalid labels from an issue/pull request will result in an error message.
   * Configure the `selfLabelingOnly` object in `src/config.js` to only allow issue/pull request creators to remove labels from their own issues/pull requests.
   * Can be enabled/disabled by configuring the `removeEnabled` object configured in `src/config.js`.
+
+### `@zulipbot join "area label name"`
+
+Adds the commenter to specified area label teams (or issue/pull request creator if included in an issue/pull request description). Works in **issue/pull request descriptions** and **issue/pull request comments**.
+
+  * If the user is not part of the GitHub organization, the user will be prompted to accept an invitation link. If the user is already a part of the GitHub organization, the user will be automatically added.
