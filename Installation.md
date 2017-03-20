@@ -75,9 +75,9 @@ Additionally, if you haven't done so already, you need to create a GitHub accoun
 [collaborate](https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/)
 on your repository.
 2. Change **@zulipbot**'s permission level in the repository to **Admin**.
-3. [Add a webhook](https://developer.github.com/webhooks/creating/) to your repository.
-  * Enter your server's URL in the **Payload URL** field.
-  * Set the **Content type** field to `application/json`.
-  * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
+3. [Add a webhook](https://developer.github.com/webhooks/creating/) to your repository:
+    * Enter your server's URL in the **Payload URL** field.
+    * Set the **Content type** field to `application/json`.
+    * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
 
 If the web hook's payload was sent successfully, you have successfully installed and set up **@zulipbot** on your server! Congratulations! You can now begin using **@zulipbot** on your repository.
