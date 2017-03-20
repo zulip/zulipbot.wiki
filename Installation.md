@@ -80,4 +80,8 @@ on your repository.
     * Set the **Content type** field to `application/json`.
     * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
 
-If the web hook's payload was sent successfully, you have successfully installed and set up **@zulipbot** on your server! Congratulations! You can now begin using **@zulipbot** on your repository.
+If the web hook's payload was sent successfully, you have successfully installed and set up **@zulipbot** on your server.
+
+***
+
+Congratulations, you have finished the installation of **@zulipbot**! You can now begin using **@zulipbot** on your repository.
