@@ -54,7 +54,7 @@ Before you get started, make sure you have [installed](https://git-scm.com/book/
   
   ```js
   module.exports = {
-    username: "Username", // Username123 is the username of the GitHub user account that @zulipbot will use
+    username: "Username123", // Username123 is the username of the GitHub user account that @zulipbot will use
     password: "Password456" // Password456 is the password of the GitHub user account that @zulipbot will use
   };
   ```
