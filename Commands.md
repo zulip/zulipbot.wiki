@@ -52,6 +52,9 @@ Removes labels from issues and pull requests. Works in **issue descriptions** an
 ### `@zulipbot join "area label name"`
 
 Adds the commenter to specified area label teams (or issue/pull request creator if included in an issue/pull request description). Works in **issue/pull request descriptions** and **issue/pull request comments**.
-
+  
+  * This command should be enabled only if:
+     * The monitored repository is owned by an organization.
+     * The repository's organization has already had area label teams created prior to usage.
   * If the user is not part of the GitHub organization, the user will be prompted to accept an invitation link. If the user is already a part of the GitHub organization, the user will be automatically added.
   * Can be enabled/disabled by configuring the `joinEnabled` object configured in `src/config.js`.
