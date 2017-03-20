@@ -8,7 +8,7 @@ In the instructions below, your copy of **zulipbot** will be referred to as **@z
 ## Getting started
 Before you get started, make sure you have [installed](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and [configured](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) Git on your local machine.
 
-### Installation
+## Installation
 
 1. Open your command line interface (CLI).
 
@@ -30,7 +30,7 @@ Before you get started, make sure you have [installed](https://git-scm.com/book/
   $ npm install
   ```
 
-### Configuration
+## Configuration
 1. Create two files in the `src` folder: one file named `config.js`, the other named `secrets.js`.
 
   ```sh
@@ -65,7 +65,7 @@ Before you get started, make sure you have [installed](https://git-scm.com/book/
   $ npm start
   ```
 
-### Connecting to GitHub
+## Connecting to GitHub
 
 In order to receive events from GitHub, **@zulipbot** must be running on a server. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers. You can choose to host your copy of **@zulipbot** locally, but it is highly discouraged.
 
