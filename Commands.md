@@ -4,9 +4,9 @@
 </div>
 
 This is a list of the current **commands** that **zulipbot** supports. 
-* Only **one** command can be used per comment/description.
-* Comments edited to be included in a comment/description will **not** work.
-* Commands within code blocks will be **ignored** and any commands that follow in the same comment/description will **not** work.
+* Commands edited to be included in a comment/description will **not** work.
+  * The lack of support for edited comments/descriptions is a result of an inconsistency in the GitHub API.
+* Commands within code blocks will be **ignored**.
 
 ## Format
 
