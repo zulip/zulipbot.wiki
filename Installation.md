@@ -5,8 +5,23 @@
 
 In the instructions below, your copy of **zulipbot** will be referred to as **@zulipbot**.
 
-## Getting started
-Before you get started, make sure you have [installed](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and [configured](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) Git on your local machine.
+## Prerequisites
+Before you get started, make sure you have:
+ * [installed](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and [configured](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) Git on your local machine
+ * [installed](https://docs.npmjs.com/getting-started/installing-node) Node.js (version >= v7.4.0) and npm (version >= 4.3.0)
+ * [created](https://help.github.com/articles/signing-up-for-a-new-github-account/) a GitHub user account for **@zulipbot** to use
+  * invited **@zulipbot**'s user account to
+[collaborate](https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/)
+on your repository, changing its permission level in the repository to **Admin**. 
+    
+    If `joinEnabled` is enabled in `src/config.js`, you will also need to invite **@zulipbot**'s user account to your organization and change its permission level to **Owner**.
+
+In order to receive events from GitHub, **@zulipbot** must be running on a server. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers. You can choose to host your copy of **@zulipbot** locally, but it is highly discouraged.
+
+Once you have secured a server for **@zulipbot** to operate on, [add a webhook](https://developer.github.com/webhooks/creating/) to the server to your repository:
+    * Enter your server's URL in the **Payload URL** field.
+    * Set the **Content type** field to `application/json`.
+    * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
 
 ## Installation
 
@@ -54,8 +69,8 @@ Before you get started, make sure you have [installed](https://git-scm.com/book/
   
   ```js
   module.exports = {
-    username: "Username123", // Username123 is the username of the GitHub user account that @zulipbot will use
-    password: "Password456" // Password456 is the password of the GitHub user account that @zulipbot will use
+    username: "Username123", // Username123 is the username of @zulipbot's GitHub user account
+    password: "Password456" // Password456 is the password of @zulipbot's GitHub user account
   };
   ```
   
@@ -65,23 +80,6 @@ Before you get started, make sure you have [installed](https://git-scm.com/book/
   $ npm start
   ```
 
-## Connecting to GitHub
-
-In order to receive events from GitHub, **@zulipbot** must be running on a server. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers. You can choose to host your copy of **@zulipbot** locally, but it is highly discouraged.
-
-Additionally, if you haven't done so already, you need to create a GitHub account for **@zulipbot** to use; the username and password of the account should be exactly the same as the ones that you specified in `src/secrets.js`.
-
-1. Invite **@zulipbot** to
-[collaborate](https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/)
-on your repository.
-2. Change **@zulipbot**'s permission level in the repository to **Admin**.
-3. [Add a webhook](https://developer.github.com/webhooks/creating/) to your repository:
-    * Enter your server's URL in the **Payload URL** field.
-    * Set the **Content type** field to `application/json`.
-    * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
-
-If the webhook's payload was sent successfully, you have successfully installed and set up **@zulipbot** on your server.
-
 ***
 
-Congratulations, you have finished the installation of **@zulipbot**! You can now begin using **@zulipbot** on your repository.
+Congratulations, you have finished the installation of **@zulipbot**! You can now begin using **@zulipbot** to manage your repository.
