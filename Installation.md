@@ -18,10 +18,10 @@ on your repository, changing its permission level in the repository to **Admin**
 
 In order to receive events from GitHub, **@zulipbot** must be running on a server. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers. You can choose to host your copy of **@zulipbot** locally, but it is highly discouraged.
 
-Once you have secured a server for **@zulipbot** to operate on, [add a webhook](https://developer.github.com/webhooks/creating/) to the server to your repository:
-    * Enter your server's URL in the **Payload URL** field.
-    * Set the **Content type** field to `application/json`.
-    * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
+Once you have secured a server for **@zulipbot** to operate on, [add a repository webhook](https://developer.github.com/webhooks/creating/) to **@zulipbot**'s server:
+ * Enter your server's URL in the **Payload URL** field.
+* Set the **Content type** field to `application/json`.
+* Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
 
 ## Installation
 
