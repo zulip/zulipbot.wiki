@@ -25,7 +25,7 @@ Assigns the commenter to an issue (or issue creator if included in an issue desc
   * If `inProgressLabel` is defined in `src/config.js`, a label with the value of `inProgressLabel` will be added to the claimed issue.
   * Can be enabled/disabled by configuring the `claimEnabled` object configured in `src/config.js`.
 
-### `@username abandon`/`@username unclaim`
+### `@username abandon`
 
 Unassigns the commenter from an issue. Works in **issue/pull request comments**.
 
