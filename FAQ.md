@@ -25,4 +25,4 @@ Some of the GitHub limitations that **zulipbot** rectifies include:
 Unfortunately, we do not. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers.
 
 ### I'm having some issues setting up **zulipbot** on my repositories.
-You can [create an issue](https://github.com/zulip/zulipbot/issues/new) in the **zulipbot** issue tracker or visit us on the [**zulipbot** stream](https://chat.zulip.org/#narrow/stream/zulipbot) on the [Zulip development community server](https://chat.zulip.org).
+You can [create an issue](https://github.com/zulip/zulipbot/issues/new) in the **zulipbot** issue tracker or visit us on the [**zulipbot** stream](https://chat.zulip.org/#narrow/stream/zulipbot) on the [Zulip development community server](https://chat.zulip.org) for help and feedback on your issues.
