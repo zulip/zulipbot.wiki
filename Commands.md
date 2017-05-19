@@ -35,7 +35,7 @@ Unassigns the commenter from an issue. Works in **issue/pull request comments**.
   * Command aliases are created by modifying the `abandonCommands` object in `src/config.js`.
   * Can be disabled by configuring the `abandonCommands` object as a null array.
 
-### `@zulipbot label "label name"`
+### `@username label "label name"`
 
 Adds existing repository labels to issues and pull requests. Works in **issue descriptions** and **issue/pull request comments**.
 
@@ -45,7 +45,7 @@ Adds existing repository labels to issues and pull requests. Works in **issue de
   * Command aliases are created by modifying the `labelCommands` object in `src/config.js`.
   * Can be disabled by configuring the `labelCommands` object as a null array.
 
-### `@zulipbot remove "label name"`
+### `@username remove "label name"`
 
 Removes labels from issues and pull requests. Works in **issue descriptions** and **issue/pull request comments**.
 
@@ -54,7 +54,7 @@ Removes labels from issues and pull requests. Works in **issue descriptions** an
   * Command aliases are created by modifying the `removeCommands` object in `src/config.js`.
   * Can be disabled by configuring the `removeCommands` object as a null array.
 
-### `@zulipbot join "area label name"`
+### `@username join "area label name"`
 
 Adds the commenter to specified area label teams (or issue/pull request creator if included in an issue/pull request description). Works in **issue/pull request descriptions** and **issue/pull request comments**.
   
