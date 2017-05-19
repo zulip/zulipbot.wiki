@@ -16,6 +16,7 @@ on your repository, changing its permission level in the repository to **Admin**
     
     If `joinEnabled` is enabled in `src/config.js`, you will also need to invite **@zulipbot**'s user account to your organization and change its permission level to **Owner**.
 
+### Server
 In order to receive events from GitHub, **@zulipbot** must be running on a server. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers. You can choose to host your copy of **@zulipbot** locally, but it is highly discouraged.
 
 Once you have secured a server for **@zulipbot** to operate on, [add a repository webhook](https://developer.github.com/webhooks/creating/) to **@zulipbot**'s server:
