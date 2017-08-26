@@ -8,13 +8,11 @@ In the instructions below, your copy of the **zulipbot** software will be referr
 ## Prerequisites
 Before you get started, make sure you have:
  * [installed](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and [configured](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) Git on your local machine
- * [installed](https://docs.npmjs.com/getting-started/installing-node) Node.js (version >= v7.4.0) and npm (version >= 4.3.0)
+ * [installed](https://docs.npmjs.com/getting-started/installing-node) Node.js (version >= v7.6.0) and npm (version >= 4.2.0)
  * [created](https://help.github.com/articles/signing-up-for-a-new-github-account/) a GitHub user account for **@zulipbot** to use
   * invited **@zulipbot**'s user account to
 [collaborate](https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/)
 on your repository, changing its permission level in the repository to **Admin**. 
-    
-    If `joinEnabled` is enabled in `src/config.js`, you will also need to invite **@zulipbot**'s user account to your organization and change its permission level to **Owner**.
 
 ### Server
 In order to receive events from GitHub, **@zulipbot** must be running on a server. We recommend using [Heroku](https://www.heroku.com/) or [Amazon Web Services (AWS)](https://aws.amazon.com/) for hosting your copy of **@zulipbot**, since both services offer free plans to their consumers. You can choose to host your copy of **@zulipbot** locally, but it is highly discouraged.
@@ -22,6 +20,7 @@ In order to receive events from GitHub, **@zulipbot** must be running on a serve
 Once you have secured a server for **@zulipbot** to operate on, [add a repository webhook](https://developer.github.com/webhooks/creating/) to **@zulipbot**'s server:
  * Enter your server's URL in the **Payload URL** field.
 * Set the **Content type** field to `application/json`.
+* Set the **Secret** field to a secure token that will be used to validate webhook payloads from GitHub. Read the [GitHub webhook documentation](https://developer.github.com/webhooks/securing/) for more information.
 * Select the "Send me **everything**." option in the **Which events would you like to trigger this webhook?** field.
 
 ## Installation
@@ -54,25 +53,30 @@ Once you have secured a server for **@zulipbot** to operate on, [add a repositor
   $ touch src/secrets.js
   ```
 
-2. Open `src/config.js` in your preferred text editor.
+2. Open `/src/config.js` in your preferred text editor.
 
 3. Edit the contents of `src/config.js`, using `src/zulip_project.config.js` as a guide; visit the [Configuration](Configuration) page for more details.
 
-4. Once you are finished modifying `src/config.js`, run `tools/configLint` to check if your configuration file was set up properly.
+4. Once you are finished modifying `/src/config.js`, run `tools/configLint` to check if your configuration file was set up properly.
 
   ```sh
   $ tools/configLint
   ```
 
-5. Open `src/secrets.js` in your preferred text editor.
+5. Open `/src/secrets.json` in your preferred text editor.
 
 6. Edit the contents of `src/secrets.js` as follows:
   
-  ```js
+  ```json
   module.exports = {
     username: "Username123", // Username123 is the username of @zulipbot's GitHub user account
     password: "Password456" // Password456 is the password of @zulipbot's GitHub user account
   };
+  {
+    "username": "Username123", // username of @zulipbot's GitHub user account
+    "password": "Password456", // password of @zulipbot's GitHub user account
+    "webhookSecret": "abc123def456" // secret webhook token (https://developer.github.com/webhooks/securing/)
+  }
   ```
   
 7. Run the bot to ensure that your environment was configured correctly.
