@@ -68,16 +68,14 @@ Once you have secured a server for **@zulipbot** to operate on, [add a repositor
 6. Edit the contents of `src/secrets.js` as follows:
   
   ```json
-  module.exports = {
-    username: "Username123", // Username123 is the username of @zulipbot's GitHub user account
-    password: "Password456" // Password456 is the password of @zulipbot's GitHub user account
-  };
   {
-    "username": "Username123", // username of @zulipbot's GitHub user account
-    "password": "Password456", // password of @zulipbot's GitHub user account
-    "webhookSecret": "abc123def456" // secret webhook token (https://developer.github.com/webhooks/securing/)
+    "username": "Username123",
+    "password": "Password456",
+    "webhookSecret": "abc123def456"
   }
   ```
+  
+  where `username` is the username of **@zulipbot**'s GitHub user account, `password` is the password of **@zulipbot**'s GitHub user account, and `webhookSecret` is the value of the secret token that you previously used to configure your GitHub webhook.
   
 7. Run the bot to ensure that your environment was configured correctly.
 
