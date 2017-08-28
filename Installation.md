@@ -46,16 +46,16 @@ Once you have secured a server for **@zulipbot** to operate on, [add a repositor
   ```
 
 ## Configuration
-1. Create two files in the `src` folder: one file named `config.js`, the other named `secrets.js`.
+1. Create two files in the `src` folder: one file named `config.js`, the other named `secrets.json`.
 
   ```sh
   $ touch src/config.js
-  $ touch src/secrets.js
+  $ touch src/secrets.json`
   ```
 
 2. Open `/src/config.js` in your preferred text editor.
 
-3. Edit the contents of `src/config.js`, using `src/zulip_project.config.js` as a guide; visit the [Configuration](Configuration) page for more details.
+3. Edit the contents of `/src/config.js`, using `/src/zulip_project.config.js` as a guide; visit the [Configuration](Configuration) page for more details.
 
 4. Once you are finished modifying `/src/config.js`, run `tools/configLint` to check if your configuration file was set up properly.
 
@@ -65,7 +65,7 @@ Once you have secured a server for **@zulipbot** to operate on, [add a repositor
 
 5. Open `/src/secrets.json` in your preferred text editor.
 
-6. Edit the contents of `src/secrets.js` as follows:
+6. Edit the contents of `/src/secrets.json` as follows:
   
   ```json
   {
