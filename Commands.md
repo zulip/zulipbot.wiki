@@ -12,8 +12,9 @@ This is a list of the **commands** that **zulipbot** currently supports.
 ## Format
 
 ### `@username command "multiple" "arguments"` 
-* `username` — The `username` object configured in `src/secrets.js`; the username that **zulipbot** is authenticated as.
+* `username` — The username that **zulipbot** is authenticated as.
 * `command` — The specified command that will trigger a response or action from **zulipbot**.
+  * **Note:** Since the default configuration disables all commands, commands are referred to their object keys in the configuration files ("claim", "abandon", "add", "remove"). 
 * `"multiple" "arguments"` — The arguments for commands are surrounded with double quotes (`"`); only certain commands **require** arguments.
 
 ## Commands
@@ -35,7 +36,7 @@ Unassigns the commenter from an issue. Works in **issue/pull request comments**.
   * Command aliases are created by modifying the strings in the `exports.issues.commands.assign.abandon.aliases` array in `./config/custom.js`.
   * Disabled by default.
 
-### `@username label "label name"`
+### `@username add "label name"`
 
 Adds existing repository labels to issues and pull requests. Works in **issue descriptions** and **issue/pull request comments**.
 
