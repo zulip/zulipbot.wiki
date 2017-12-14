@@ -40,4 +40,15 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
     * Object:
       * `users`: Array\<string\>
   * **Description:** Whether or not users should be allowed to change the labels of issues that they did not create.
-    * `exports.issues.commands.label.self.users` represents a group of users allowed to label others' issues.
+    * `exports.issues.commands.label.self.users` represents a group of users allowed to label others' issues, identified by their usernames.
+    
+
+### Area label system
+Creates a network of "area" labels and GitHub teams to notify contributors about new issues within their fields of expertise.
+* `exports.issues.area.labels`:
+  * **Type:** Map\<string\>
+  * **Description:** Dictionary matching labels (specified as keys) to team slugs (specified as values).
+* `exports.issues.area.commitReferences`
+  * **Type:** Boolean
+  * **Description:** Whether or not to warn users that open pull requests referencing issues with [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in their pull request descriptions but not their commits, preventing issues from staying open when a pull request's commits are committed but not merged.
+
