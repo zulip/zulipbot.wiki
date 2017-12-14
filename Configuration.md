@@ -18,3 +18,26 @@ Currently, the zulipbot client can only use basic authentication (username and p
     "webhookSecret": "12345tgbj876tgvcdert"
   }
   ```
+## Issues
+
+### Commands
+See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions about what each command does.
+* `exports.issues.commands.assign.claim.aliases`:
+  * **Type:** Array\<string\>
+  * **Description:** Aliases for which the `claim` command can be activated.
+* `exports.issues.commands.assign.claim.permission`:
+  * **Type:** String (`pull`, `push`, or `admin`)
+  * **Description:** Repository permission to give to new contributors claiming issues. **Required** if claiming issues is enabled.
+* `exports.issues.commands.label.add.aliases`:
+  * **Type:** Array\<string\>
+  * **Description:** Aliases for which the `add` command can be activated.
+* `exports.issues.commands.label.remove.aliases`:
+  * **Type:** Array\<string\>
+  * **Description:** Aliases for which the `remove` command can be activated.
+* `exports.issues.commands.label.self`:
+  * **Types:**
+    * Boolean
+    * Object:
+      * `users`: Array\<string\>
+  * **Description:** Whether or not users should be allowed to change the labels of issues that they did not create.
+    * `exports.issues.commands.label.self.users` represents a group of users allowed to label others' issues.
