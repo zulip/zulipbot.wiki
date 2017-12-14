@@ -9,6 +9,8 @@ The configuration files are located in the `./config` folder. `./config/default.
 
 Take a look at the [Zulip project configuration file](https://github.com/zulip/zulipbot/blob/master/config/config-example.js) to see an example of a configuration file.
 
+**Note:** This page only discusses the aspects of **zulipbot**'s custom configuration system. For information on how to modify comment templates, add new commands, etc., see [Modification](https://github.com/zulip/zulipbot/wiki/Modification).
+
 ## Authentication
 Currently, the zulipbot client can only use basic authentication (username and password) to gain access to a user account. These credentials, along with the webhook secret, can be specified in two ways:
 * By setting them as Node environment variables (`USERNAME`, `PASSWORD`, `WEBHOOK_SECRET`)
@@ -62,8 +64,49 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
     * Subject to `exports.eventsDelay`.
 * `exports.pullRequests.wip`:
   * **Type:** String
-  * **Description:** If the specified string is included in the title of a pull request, the pull request will be considered as a work-in-progress (WIP) and commits will not need to include proper issue references.
+  * **Description:** Represents a string included in the title of a pull request to consider it as a work-in-progress (WIP); the pull requests' commits will not need to include proper issue references.
 * `exports.pullRequests.travis`:
   * **Type:** String
-  * **Description:** If the specified string is labeled on a pull request, the pull request author will be notified about the results of every Travis build the pull request undergoes.
+  * **Description:** Represents the label name that marks pull requests requiring notifications about the results of every Travis build the pull request undergoes.
     * **Requires** Travis webhooks to be [configured](https://docs.travis-ci.com/user/notifications/#Configuring-webhook-notifications) to point to the `/travis` endpoint of the server zulipbot is hosted on.
+
+## Activity
+Marks issues and pull requests with their current statuses. After a specified interval, assignees will be reminded to work on inactive issues, and pull request authors will be reminded to update reviewed pull requests.
+
+* `exports.activity.inactive`:
+  * **Type:** String
+  * **Description:** Represents the label name that marks inactive pull requests and issues, preventing them from being checked for activity.
+* `exports.activity.check.repositories`:
+  * **Type:** Array\<string\>
+  * **Description:** Specified which repositories (`owner/name`) are active and require activity checks.
+* `exports.activity.check.interval`:
+  * **Type:** Number
+  * **Description:** Represents the delay (in hours) between each activity check across all specified repositories.
+    * To avoid rate limits, the specified number should be no less than 1.
+* `exports.activity.check.reminder`:
+  * **Type:** Number
+  * **Description:** Represents the number of days since an issue or pull request was last updated before it is considered inactive, resulting in activity reminders.
+* `exports.activity.check.limit`:
+  * **Type:** Number
+  * **Description:** Represents the number of days since an issue assignee was reminded to work on their inactive issue before a lack of activity results in the assignee's removal from the issue.
+* `exports.activity.issues.inProgress`:
+  * **Type:** String
+  * **Description:** Represents the label name that marks issues assigned to a collaborator for resolution.
+* `exports.activity.issues.clearClosed`:
+  * **Type:** Boolean
+  * **Description:** Whether or not to remove `inProgress` labels and assignees from closed issues.
+    * Subject to `exports.eventsDelay`.
+* `exports.activity.pullRequests.reviewed.label`:
+  * **Type:** String
+  * **Description:** Represents the label name that marks pull requests as recently reviewed by a fellow collaborator. Added whenever a collaborator submits a review on the pull request.
+* `exports.activity.pullRequests.reviewed.assignee`:
+  * **Type:** Boolean
+  * **Description:** Whether or not to automatically add all reviewers of a pull requests as assignees.
+* `exports.activity.pullRequests.beeds.label`:
+  * **Type:** String
+  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request.
+
+## Miscellaneous
+* `exports.eventsDelay`:
+  * **Type:** Number
+  * **Description:** The amount of seconds to delay certain responses.
