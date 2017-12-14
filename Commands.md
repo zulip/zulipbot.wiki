@@ -7,7 +7,7 @@ This is a list of the **commands** that **zulipbot** currently supports.
 * Commands edited to be included in a comment/description will **not** work.
   * The lack of support for edited comments/descriptions is a result of an inconsistency in the GitHub API.
 * Commands within code blocks (inline and multiline alike) will be **ignored**.
-* **zulipbot** supports customizable command aliases, which can be created by modifying the configuration file (`./config/config.js`).
+* **zulipbot** supports customizable command aliases, which can be created by modifying the configuration file (`./config/config.js`). **All commands are disabled by default.**
 
 ## Format
 
@@ -26,7 +26,6 @@ Assigns the commenter to an issue (or issue creator if included in an issue desc
   * Gives new contributors repository permissions based on the `exports.issues.commands.assign.claim.permission` string configured in `./config/config.js`; either `pull`, `push`, or `admin` must be specified.
   * If `exports.inactivity.issues.inProgress` is defined as a string in `./config/config.js`, a label with the value of `inProgress` will be added to the claimed issue.
   * Command aliases are created by modifying the strings in the `exports.issues.commands.assign.claim.aliases` array in `./config/config.js`.
-  * Disabled by default.
 
 ### `@username abandon`
 
@@ -34,7 +33,6 @@ Unassigns the commenter from an issue. Works in **issue/pull request comments**.
 
   * If `exports.inactivity.issues.inProgress` is defined as a string in `./config/config.js`, a label with the value of `inProgress` will be removed from the issue/pull request.
   * Command aliases are created by modifying the strings in the `exports.issues.commands.assign.abandon.aliases` array in `./config/config.js`.
-  * Disabled by default.
 
 ### `@username add "label name"`
 
@@ -43,7 +41,6 @@ Adds existing repository labels to issues and pull requests. Works in **issue de
   * Attempts to add nonexistent repository labels to an issue/pull request will result in an error message.
   * Configure the `exports.issues.commands.label.self` boolean in `./config/config.js` to only allow issue/pull request creators to label their own issues/pull requests.
   * Command aliases are created by modifying the strings in the `exports.issues.commands.label.add.aliases` array in `./config/config.js`.
-  * Disabled by default.
 
 ### `@username remove "label name"`
 
@@ -52,4 +49,3 @@ Removes labels from issues and pull requests. Works in **issue descriptions** an
   * Attempts to remove invalid labels from an issue/pull request will result in an error message.
    * Configure the `exports.issues.commands.label.self` boolean in `./config/config.js` to only allow issue/pull request creators to remove labels from their own issues/pull requests.
   * Command aliases are created by modifying the strings in the `exports.issues.commands.label.remove.aliases` array in `./config/config.js`.
-  * Disabled by default.
