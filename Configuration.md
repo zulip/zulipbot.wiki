@@ -102,7 +102,7 @@ Marks issues and pull requests with their current statuses. After a specified in
 * `exports.activity.pullRequests.reviewed.assignee`:
   * **Type:** Boolean
   * **Description:** Whether or not to automatically add all reviewers of a pull requests as assignees.
-* `exports.activity.pullRequests.beeds.label`:
+* `exports.activity.pullRequests.needsReview.label`:
   * **Type:** String
   * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request.
 
