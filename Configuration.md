@@ -31,7 +31,7 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
   * **Description:** Aliases for which the `claim` command can be activated.
 * `exports.issues.commands.assign.abandon`:
   * **Type:** Array\<string\>
-  * **Description:** Aliases for which the `claim` command can be activated.
+  * **Description:** Aliases for which the `abandon` command can be activated.
 * `exports.issues.commands.assign.newContributors.permission`:
   * **Type:** String (`pull`, `push`, or `admin`)
   * **Description:** Repository permission to give to new contributors claiming issues.
