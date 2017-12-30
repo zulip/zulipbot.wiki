@@ -34,7 +34,11 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
   * **Description:** Aliases for which the `abandon` command can be activated.
 * `exports.issues.commands.assign.newContributors.permission`:
   * **Type:** String (`pull`, `push`, or `admin`)
-  * **Description:** Repository permission to give to new contributors claiming issues.
+  * **Description:** Represents the repository permissions to give to new contributors claiming issues.
+    * **Required** if claiming issues is enabled.
+* `exports.issues.commands.assign.newContributors.restricted`:
+  * **Type:** Number
+  * **Description:** Represents the maximum amount of issues new contributors (those that have not committed to a particular repository) can claim. There is no limit by default (infinite issues can be claimed).
     * **Required** if claiming issues is enabled.
 * `exports.issues.commands.label.add`:
   * **Type:** Array\<string\>
@@ -55,7 +59,7 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
 Creates a network of "area" labels and GitHub teams to notify contributors about new issues within their fields of expertise.
 * `exports.issues.area.labels`:
   * **Type:** Map\<string\>
-  * **Description:** Dictionary matching labels (specified as keys) to team slugs (specified as values).
+  * **Description:** Represents a dictionary matching labels (specified as keys) to team slugs (specified as values).
 * `exports.issues.area.commitReferences`
   * **Type:** Boolean
   * **Description:** Whether or not to warn users that open pull requests referencing issues with [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in their pull request descriptions but not their commits, preventing issues from staying open when a pull request's commits are committed but not merged.
@@ -81,7 +85,7 @@ Marks issues and pull requests with their current statuses. After a specified in
   * **Description:** Represents the label name that marks inactive pull requests and issues, preventing them from being checked for activity.
 * `exports.activity.check.repositories`:
   * **Type:** Array\<string\>
-  * **Description:** Specified which repositories (`owner/name`) are active and require activity checks.
+  * **Description:** Specifies which repositories (`owner/name`) are active and require activity checks.
 * `exports.activity.check.interval`:
   * **Type:** Number
   * **Description:** Represents the delay (in hours) between each activity check across all specified repositories.
@@ -113,4 +117,4 @@ Marks issues and pull requests with their current statuses. After a specified in
 ## Miscellaneous
 * `exports.eventsDelay`:
   * **Type:** Number
-  * **Description:** The amount of seconds to delay certain responses.
+  * **Description:** Represents the amount of seconds to delay certain responses.
