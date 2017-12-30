@@ -38,8 +38,7 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
     * **Required** if claiming issues is enabled.
 * `exports.issues.commands.assign.newContributors.restricted`:
   * **Type:** Number
-  * **Description:** Represents the maximum amount of issues new contributors (those that have not committed to a particular repository) can claim. There is no limit by default (infinite issues can be claimed).
-    * **Required** if claiming issues is enabled.
+  * **Description:** Represents the maximum amount of issues new contributors (those that have not committed to a particular repository) can claim.
 * `exports.issues.commands.label.add`:
   * **Type:** Array\<string\>
   * **Description:** Aliases for which the `add` command can be activated.
