@@ -23,7 +23,8 @@ This is a list of the **commands** that **zulipbot** currently supports.
 
 Assigns the commenter to an issue (or issue creator if included in an issue description). Works in **issue comments** and **issue descriptions**.
   
-  * Gives new contributors repository permissions based on the `exports.issues.commands.assign.claim.permission` string configured in `./config/config.js`; either `pull`, `push`, or `admin` must be specified.
+  * Gives new contributors repository permissions based on the `exports.issues.commands.assign.newContributors.permission` string configured in `./config/config.js`; either `pull`, `push`, or `admin` must be specified.
+  * If `exports.issues.commands.assign.newContributors.restricted` is defined as an integer in `./config/config.js`, new contributors (those that have not previously committed to the issue's repository) are limited to claiming that amount of issues at a time.
   * If `exports.inactivity.issues.inProgress` is defined as a string in `./config/config.js`, a label with the value of `inProgress` will be added to the claimed issue.
   * Command aliases are created by modifying the strings in the `exports.issues.commands.assign.claim.aliases` array in `./config/config.js`.
 
