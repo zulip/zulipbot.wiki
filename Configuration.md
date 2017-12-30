@@ -92,6 +92,7 @@ Marks issues and pull requests with their current statuses. After a specified in
 * `exports.activity.issues.inProgress`:
   * **Type:** String
   * **Description:** Represents the label name that marks issues assigned to a collaborator for resolution.
+    * **Note:** This option needs to be specified for instances utilizing issue assigning and activity functions.
 * `exports.activity.issues.clearClosed`:
   * **Type:** Boolean
   * **Description:** Whether or not to remove `inProgress` labels and assignees from closed issues.
