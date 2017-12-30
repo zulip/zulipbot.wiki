@@ -26,17 +26,20 @@ Currently, the zulipbot client can only use basic authentication (username and p
 
 ### Commands
 See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions about what each command does.
-* `exports.issues.commands.assign.claim.aliases`:
+* `exports.issues.commands.assign.claim`:
   * **Type:** Array\<string\>
   * **Description:** Aliases for which the `claim` command can be activated.
-* `exports.issues.commands.assign.claim.permission`:
+* `exports.issues.commands.assign.abandon`:
+  * **Type:** Array\<string\>
+  * **Description:** Aliases for which the `claim` command can be activated.
+* `exports.issues.commands.assign.newContributors.permission`:
   * **Type:** String (`pull`, `push`, or `admin`)
   * **Description:** Repository permission to give to new contributors claiming issues.
     * **Required** if claiming issues is enabled.
-* `exports.issues.commands.label.add.aliases`:
+* `exports.issues.commands.label.add`:
   * **Type:** Array\<string\>
   * **Description:** Aliases for which the `add` command can be activated.
-* `exports.issues.commands.label.remove.aliases`:
+* `exports.issues.commands.label.remove`:
   * **Type:** Array\<string\>
   * **Description:** Aliases for which the `remove` command can be activated.
 * `exports.issues.commands.label.self`:
