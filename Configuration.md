@@ -5,7 +5,7 @@
 
 **zulipbot** supports custom configuration so project maintainers can enable or disable available features to support their various needs.
 
-The configuration files are located in the `./config` folder. `./config/default.js` is the default configuration file and should be modified **under no circumstances**; instead, to modify the **zulipbot** configuration, simply modify the values of the configuration objects in `./config/config.js`.
+The configuration files are located in the `./config/` folder. `./config/default.js` is the default configuration file and should be modified **under no circumstances**; instead, to modify the **zulipbot** configuration, simply modify the values of the configuration objects in `./config/config.js`.
 
 Take a look at the [Zulip project configuration file](https://github.com/zulip/zulipbot/blob/master/config/config-example.js) to see an example of a configuration file.
 
