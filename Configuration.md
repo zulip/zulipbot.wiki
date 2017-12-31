@@ -103,15 +103,18 @@ Marks issues and pull requests with their current statuses. After a specified in
   * **Type:** Boolean
   * **Description:** Whether or not to remove `inProgress` labels and assignees from closed issues.
     * Subject to `exports.eventsDelay`.
+* `exports.activity.pullRequests.autoUpdate`:
+  * **Type:** Boolean
+  * **Description:** Whether or not to automatically update the labels on pull requests to match their estimated state (reviewed or needing a review).
 * `exports.activity.pullRequests.reviewed.label`:
   * **Type:** String
-  * **Description:** Represents the label name that marks pull requests as recently reviewed by a fellow collaborator. Added whenever a collaborator submits a review on the pull request.
+  * **Description:** Represents the label name that marks pull requests as recently reviewed by a fellow collaborator. Added whenever a collaborator submits a review on the pull request if `exports.activity.pullRequests.autoUpdate` is true.
 * `exports.activity.pullRequests.reviewed.assignee`:
   * **Type:** Boolean
   * **Description:** Whether or not to automatically add all reviewers of a pull requests as assignees.
 * `exports.activity.pullRequests.needsReview.label`:
   * **Type:** String
-  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request.
+  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request if `exports.activity.pullRequests.autoUpdate` is true..
 
 ## Miscellaneous
 * `exports.eventsDelay`:
