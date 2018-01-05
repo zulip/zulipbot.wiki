@@ -86,6 +86,7 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
 ## Activity
 Marks issues and pull requests with their current statuses. After a specified interval, assignees will be reminded to work on inactive issues, and pull request authors will be reminded to update reviewed pull requests.
 
+### Activity checks
 * `exports.activity.inactive`:
   * **Type:** String
   * **Description:** Represents the label name that marks inactive pull requests and issues, preventing them from being checked for activity.
@@ -102,6 +103,8 @@ Marks issues and pull requests with their current statuses. After a specified in
 * `exports.activity.check.limit`:
   * **Type:** Number
   * **Description:** Represents the number of days since an issue assignee was reminded to work on their inactive issue before a lack of activity results in the assignee's removal from the issue.
+
+### Issues
 * `exports.activity.issues.inProgress`:
   * **Type:** String
   * **Description:** Represents the label name that marks issues assigned to a collaborator for resolution.
@@ -110,6 +113,8 @@ Marks issues and pull requests with their current statuses. After a specified in
   * **Type:** Boolean
   * **Description:** Whether or not to remove `inProgress` labels and assignees from closed issues.
     * Subject to `exports.eventsDelay`.
+
+### Pull requests
 * `exports.activity.pullRequests.autoUpdate`:
   * **Type:** Boolean
   * **Description:** Whether or not to automatically update the labels on pull requests to match their estimated review state (reviewed or needing a review).
