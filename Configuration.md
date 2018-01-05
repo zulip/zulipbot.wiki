@@ -71,6 +71,15 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
 * `exports.pullRequests.status.wip`:
   * **Type:** String
   * **Description:** Represents a string included in the title of a pull request to consider it as a work-in-progress (WIP); the pull requests' commits will not need to include proper issue references.
+* `exports.pullRequests.status.size.labels`:
+  * **Type:** Map\<string\>
+  * **Description:** Represents a dictionary matching labels (specified as keys) to the minimum amount of changes required for the corresponding size label (specified as values). Map values should be sorted in ascending order.
+* `exports.pullRequests.status.size.exclude`:
+  * **Type:** Array\<string\>
+  * **Description:** Represents an array of file paths to exclude from size counts. Examples:
+    * `.js` excludes all files with the `.js` extension
+    * `tests/` excludes all files in the `./frontend-tests/` and `./zerver-tests/` folder
+    * `index.js` excludes any files named `index.js`
 
 ### Commit references
 * `exports.pullRequests.references.required`:
