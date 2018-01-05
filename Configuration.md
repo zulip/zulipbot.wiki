@@ -53,26 +53,33 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
   * **Description:** Whether or not users should be allowed to change the labels of issues that they did not create.
     * `exports.issues.commands.label.self.users` represents a group of users allowed to label others' issues, identified by their usernames.
     
-
 ### Area label system
 Creates a network of "area" labels and GitHub teams to notify contributors about new issues within their fields of expertise.
 * `exports.issues.area.labels`:
   * **Type:** Map\<string\>
   * **Description:** Represents a dictionary matching labels (specified as keys) to team slugs (specified as values).
-* `exports.issues.area.commitReferences`
+* `exports.issues.area.references`
   * **Type:** Boolean
-  * **Description:** Whether or not to warn users that open pull requests referencing issues with [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in their pull request descriptions but not their commits, preventing issues from staying open when a pull request's commits are committed but not merged.
+  * **Description:** Whether or not to post comments on pull requests referencing area-labeled issues by matching [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in commit descriptions.
 
 ## Pull requests
-* `exports.pullRequests.mergeConflicts`:
+### Status
+* `exports.pullRequests.status.mergeConflicts`:
   * **Type:** Boolean
   * **Description:** Whether or not to post a comment warning pull request authors when their pull request to `master` branch develops merge conflicts.
     * Subject to `exports.eventsDelay`.
-* `exports.pullRequests.wip`:
+* `exports.pullRequests.status.wip`:
   * **Type:** String
   * **Description:** Represents a string included in the title of a pull request to consider it as a work-in-progress (WIP); the pull requests' commits will not need to include proper issue references.
-* `exports.pullRequests.travis`:
+
+### Commit references
+* `exports.pullRequests.references.required`:
   * **Type:** String
+  * **Description:** Whether or not to warn users that open pull requests referencing issues with [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in their pull request descriptions but not their commits, preventing issues from staying open when a pull request's commits are committed but not merged.
+
+### Continuous integration
+* `exports.pullRequests.references.required`:
+  * **Type:** Boolean
   * **Description:** Represents the label name that marks pull requests requiring notifications about the results of every Travis build the pull request undergoes.
     * **Requires** Travis webhooks to be [configured](https://docs.travis-ci.com/user/notifications/#Configuring-webhook-notifications) to point to the `/travis` endpoint of the server zulipbot is hosted on.
 
@@ -105,7 +112,7 @@ Marks issues and pull requests with their current statuses. After a specified in
     * Subject to `exports.eventsDelay`.
 * `exports.activity.pullRequests.autoUpdate`:
   * **Type:** Boolean
-  * **Description:** Whether or not to automatically update the labels on pull requests to match their estimated state (reviewed or needing a review).
+  * **Description:** Whether or not to automatically update the labels on pull requests to match their estimated review state (reviewed or needing a review).
 * `exports.activity.pullRequests.reviewed.label`:
   * **Type:** String
   * **Description:** Represents the label name that marks pull requests as recently reviewed by a fellow collaborator. Added whenever a collaborator submits a review on the pull request if `exports.activity.pullRequests.autoUpdate` is true.
