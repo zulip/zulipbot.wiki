@@ -89,7 +89,8 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
   * **Types:**
     * Boolean
     * Object:
-      * `users`: Array\<string\>
+      * `include`: Array\<string\>
+      * `exclude`: Array\<string\>
   * **Description:** Whether or not labels from a referenced issue should be added to a pull request. If defined as an object, either (but not both) `include` or `exclude` keys must be specified as a representation of labels to include or exclude from being added to the pull request.
 
 ### Continuous integration
