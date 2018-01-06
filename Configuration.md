@@ -85,6 +85,12 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
 * `exports.pullRequests.references.required`:
   * **Type:** String
   * **Description:** Whether or not to warn users that open pull requests referencing issues with [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in their pull request descriptions but not their commits, preventing issues from staying open when a pull request's commits are committed but not merged.
+* `exports.pullRequests.references.labels`:
+  * **Types:**
+    * Boolean
+    * Object:
+      * `users`: Array\<string\>
+  * **Description:** Whether or not labels from a referenced issue should be added to a pull request. If defined as an object, either (but not both) `include` or `exclude` keys must be specified as a representation of labels to include or exclude from being added to the pull request.
 
 ### Continuous integration
 * `exports.pullRequests.references.required`:
