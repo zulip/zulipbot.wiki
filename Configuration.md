@@ -142,7 +142,10 @@ Marks issues and pull requests with their current statuses. After a specified in
   * **Description:** Whether or not to automatically add all reviewers of a pull requests as assignees.
 * `exports.activity.pullRequests.needsReview.label`:
   * **Type:** String
-  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request if `exports.activity.pullRequests.autoUpdate` is true..
+  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request if `exports.activity.pullRequests.autoUpdate` is true.
+* `exports.activity.pullRequests.needsReview.ignore`:
+  * **Type:** Boolean
+  * **Description:** Whether or not to mark issues as inactive if they reference pull requests requiring review.
 
 ## Miscellaneous
 * `exports.eventsDelay`:
