@@ -7,7 +7,7 @@ This is a list of the **commands** that **zulipbot** currently supports.
 * Commands edited to be included in a comment/description will **not** work.
   * The lack of support for edited comments/descriptions is a result of an inconsistency in the GitHub API.
 * Commands within code blocks (inline and multiline alike) will be **ignored**.
-* **zulipbot** supports customizable command aliases, which can be created by modifying the configuration file (`./config/config.js`). **All commands are disabled by default.**
+* **zulipbot** supports customizable case-sensitive, alphanumeric command aliases, which can be created by modifying the configuration file (`./config/config.js`). **All commands are disabled by default.**
 
 ## Format
 
