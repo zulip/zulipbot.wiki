@@ -44,7 +44,9 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
   * **Description:** Represents labels whose presence/absence on an issue should warn a new contributor from claiming it. Warnings can be bypassed by including the `--force` flag in the command.
 * `exports.issues.commands.assign.newContributors.warn.presence`:
   * **Type:** Boolean
-  * **Description:** Represents the condition under which new contributors should be warned about claiming issues with/without certain labels defined in `exports.issues.commands.assign.newContributors.warn.labels`. If true, new contributors claiming issues **with** the specified labels will be warned. If false, new contributors claiming issues **without** the specified labels will be warned.
+  * **Description:** Represents the condition under which new contributors should be warned about claiming issues with/without certain labels defined in `exports.issues.commands.assign.newContributors.warn.labels`.
+    * If true, new contributors claiming issues **with** the specified labels will be warned.
+    * If false, new contributors claiming issues **without** the specified labels will be warned.
 * `exports.issues.commands.label.add`:
   * **Type:** Array\<string\>
   * **Description:** Aliases for which the `add` command can be activated.
