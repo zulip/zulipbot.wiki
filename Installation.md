@@ -8,7 +8,7 @@ In the instructions below, your copy of the **zulipbot** software will be referr
 ## Prerequisites
 Before you get started, make sure you have:
  * [installed](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and [configured](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) Git on your local machine
- * [installed](https://docs.npmjs.com/getting-started/installing-node) Node.js (v7.6.0 <= version < 9.0.0) and npm (version >= 4.2.0)
+ * [installed](https://nodejs.org/en/download/) Node.js (v7.6.0 <= version < 9.0.0) and yarn (version >= 1.0.0)
  * [created](https://help.github.com/articles/signing-up-for-a-new-github-account/) a GitHub user account for **@zulipbot** to use
   * invited **@zulipbot**'s user account to
 [collaborate](https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/)
@@ -39,10 +39,10 @@ Once you have secured a server for **@zulipbot** to operate on, [add a repositor
   $ cd ~/path-to-repo/zulipbot
   ```
 
-4. Install the necessary node packages and dependencies. Any `npm WARN` warnings can be safely ignored.
+4. Install the necessary node packages and dependencies.
 
   ```sh
-  $ npm install
+  $ yarn install
   ```
 
 ## Configuration
