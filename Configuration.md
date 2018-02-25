@@ -32,6 +32,9 @@ See [Commands](https://github.com/zulip/zulipbot/wiki/Commands) for descriptions
 * `exports.issues.commands.assign.abandon`:
   * **Type:** Array\<string\>
   * **Description:** Aliases for which the `abandon` command can be activated.
+* `exports.issues.commands.assign.limit`:
+  * **Type:** Number
+  * **Description:** Number of assignees that can be assigned to an issue at once. By default, there is no limit specified.
 * `exports.issues.commands.assign.newContributors.permission`:
   * **Type:** String (`pull`, `push`, or `admin`)
   * **Description:** Represents the repository permissions to give to new contributors claiming issues.
