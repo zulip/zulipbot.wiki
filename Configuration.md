@@ -1,8 +1,3 @@
-<div align="center">
-<img src="https://raw.githubusercontent.com/zulip/zulipbot/wiki/wiki/configuration-header.png" alt="Configuration" style="display:block">
-<br><br>
-</div>
-
 **zulipbot** supports custom configuration so project maintainers can enable or disable available features to support their various needs.
 
 The configuration files are located in the `./config/` folder. `./config/default.js` is the default configuration file and should be modified **under no circumstances**; instead, to modify the **zulipbot** configuration, simply modify the values of the configuration objects in `./config/config.js`.
@@ -75,17 +70,17 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
 
 ## Pull requests
 ### Status
-* `exports.pullRequests.status.mergeConflicts`:
+* `exports.pulls.status.mergeConflicts`:
   * **Type:** Boolean
   * **Description:** Whether or not to post a comment warning pull request authors when their pull request to `master` branch develops merge conflicts.
     * Subject to `exports.eventsDelay`.
-* `exports.pullRequests.status.wip`:
+* `exports.pulls.status.wip`:
   * **Type:** String
   * **Description:** Represents a string included in the title of a pull request to consider it as a work-in-progress (WIP); the pull requests' commits will not need to include proper issue references.
-* `exports.pullRequests.status.size.labels`:
+* `exports.pulls.status.size.labels`:
   * **Type:** Map\<string\>
   * **Description:** Represents a dictionary matching labels (specified as keys) to the minimum amount of changes required for the corresponding size label (specified as values). Map values should be sorted in ascending order.
-* `exports.pullRequests.status.size.exclude`:
+* `exports.pulls.status.size.exclude`:
   * **Type:** Array\<string\>
   * **Description:** Represents an array of file paths to exclude from size counts. Examples:
     * `.js` excludes all files with the `.js` extension
@@ -93,10 +88,10 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
     * `index.js` excludes any files named `index.js`
 
 ### Commit references
-* `exports.pullRequests.references.required`:
+* `exports.pulls.references.required`:
   * **Type:** String
   * **Description:** Whether or not to warn users that open pull requests referencing issues with [keywords](https://help.github.com/articles/closing-issues-using-keywords/) in their pull request descriptions but not their commits, preventing issues from staying open when a pull request's commits are committed but not merged.
-* `exports.pullRequests.references.labels`:
+* `exports.pulls.references.labels`:
   * **Types:**
     * Boolean
     * Object:
@@ -105,7 +100,7 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
   * **Description:** Whether or not labels from a referenced issue should be added to a pull request. If defined as an object, either (but not both) `include` or `exclude` keys must be specified as a representation of labels to include or exclude from being added to the pull request.
 
 ### Continuous integration
-* `exports.pullRequests.references.required`:
+* `exports.pulls.references.required`:
   * **Type:** Boolean
   * **Description:** Represents the label name that marks pull requests requiring notifications about the results of every Travis build the pull request undergoes.
     * **Requires** Travis webhooks to be [configured](https://docs.travis-ci.com/user/notifications/#Configuring-webhook-notifications) to point to the `/travis` endpoint of the server zulipbot is hosted on.
@@ -142,19 +137,19 @@ Marks issues and pull requests with their current statuses. After a specified in
     * Subject to `exports.eventsDelay`.
 
 ### Pull requests
-* `exports.activity.pullRequests.autoUpdate`:
+* `exports.activity.pulls.autoUpdate`:
   * **Type:** Boolean
   * **Description:** Whether or not to automatically update the labels on pull requests to match their estimated review state (reviewed or needing a review).
-* `exports.activity.pullRequests.reviewed.label`:
+* `exports.activity.pulls.reviewed.label`:
   * **Type:** String
-  * **Description:** Represents the label name that marks pull requests as recently reviewed by a fellow collaborator. Added whenever a collaborator submits a review on the pull request if `exports.activity.pullRequests.autoUpdate` is true.
-* `exports.activity.pullRequests.reviewed.assignee`:
+  * **Description:** Represents the label name that marks pull requests as recently reviewed by a fellow collaborator. Added whenever a collaborator submits a review on the pull request if `exports.activity.pulls.autoUpdate` is true.
+* `exports.activity.pulls.reviewed.assignee`:
   * **Type:** Boolean
   * **Description:** Whether or not to automatically add all reviewers of a pull requests as assignees.
-* `exports.activity.pullRequests.needsReview.label`:
+* `exports.activity.pulls.needsReview.label`:
   * **Type:** String
-  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request if `exports.activity.pullRequests.autoUpdate` is true.
-* `exports.activity.pullRequests.needsReview.ignore`:
+  * **Description:** Represents the label name that marks pull requests as recently updated and requiring review. Added whenever the pull request author updates the base branch of the pull request if `exports.activity.pulls.autoUpdate` is true.
+* `exports.activity.pulls.needsReview.ignore`:
   * **Type:** Boolean
   * **Description:** Whether or not to mark issues as inactive if they reference pull requests requiring review.
 
