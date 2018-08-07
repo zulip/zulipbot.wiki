@@ -78,9 +78,12 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
 
 ## Pull requests
 ### Status
-* `exports.pulls.status.mergeConflicts`:
+* `exports.pulls.status.mergeConflicts.label`:
+  * **Type:** String
+  * **Description:** Represents the label name that marks pull requests requiring notifications about the results of every Travis build the pull request undergoes. If null, no pull requests will be labelled when merge conflicts arise.
+* `exports.pulls.status.mergeConflicts.comment`:
   * **Type:** Boolean
-  * **Description:** Whether or not to post a comment warning pull request authors when their pull request to `master` branch develops merge conflicts.
+  * **Description:** Whether or not to post a comment warning pull request authors when their pull request to `master` branch develops merge conflicts. If false, no pull requests will receive comments regarding merge conflicts.
     * Subject to `exports.eventsDelay`.
 * `exports.pulls.status.wip`:
   * **Type:** String
@@ -108,9 +111,9 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
   * **Description:** Whether or not labels from a referenced issue should be added to a pull request. If defined as an object, either (but not both) `include` or `exclude` keys must be specified as a representation of labels to include or exclude from being added to the pull request.
 
 ### Continuous integration
-* `exports.pulls.references.required`:
-  * **Type:** Boolean
-  * **Description:** Represents the label name that marks pull requests requiring notifications about the results of every Travis build the pull request undergoes.
+* `exports.pulls.ci.travis`:
+  * **Type:** String
+  * **Description:** Represents the label name that marks pull requests requiring notifications about the results of every Travis build the pull request undergoes. If null, no pull requests will receive notifications regarding build results.
     * **Requires** Travis webhooks to be [configured](https://docs.travis-ci.com/user/notifications/#Configuring-webhook-notifications) to point to the `/travis` endpoint of the server zulipbot is hosted on.
 
 ## Activity
