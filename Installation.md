@@ -3,7 +3,7 @@
 <br><br>
 </div>
 
-In the instructions below, your copy of the **zulipbot** software will be referred to as **@zulipbot**.
+In the instructions below, your production installation of the **zulipbot** software will be referred to as **@zulipbot**.
 
 ## Prerequisites
 Before you get started, make sure you have:
