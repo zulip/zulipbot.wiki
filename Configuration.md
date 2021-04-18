@@ -12,13 +12,12 @@ Take a look at the [Zulip project configuration file](https://github.com/zulip/z
 **Note:** This page only discusses the aspects of **zulipbot**'s custom configuration system. For information on how to modify comment templates, add new commands, etc., see [Modification](https://github.com/zulip/zulipbot/wiki/Modification).
 
 ## Authentication
-Currently, the zulipbot client can only use basic authentication (username and password) to gain access to a user account. These credentials, along with the webhook secret, can be specified in two ways:
-* By setting them as Node environment variables (`USERNAME`, `PASSWORD`, `WEBHOOK_SECRET`)
+Currently, the zulipbot client can only use [OAuth personal access token authentication](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) to gain access to a user account. These credentials, along with the webhook secret, can be specified in two ways:
+* By setting them as Node environment variables (`OAUTH_TOKEN`, `WEBHOOK_SECRET`)
 * By creating a file named `./config/secrets.json` and storing the credentials in the following format:
   ```
   {
-    "username": "examplebot",
-    "password": "verysecurepassword0w0",
+    "oauthToken": "examplecf7db4a676d98d72700e2922654485ed",
     "webhookSecret": "12345tgbj876tgvcdert"
   }
   ```
