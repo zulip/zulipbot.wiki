@@ -162,6 +162,12 @@ Marks issues and pull requests with their current statuses. After a specified in
 * `exports.activity.pulls.needsReview.ignore`:
   * **Type:** Boolean
   * **Description:** Whether or not to mark issues as inactive if they reference pull requests requiring review.
+* `exports.activity.pulls.underReview.labels`:
+  * **Type:** Array\<string\>
+  * **Description:** Represents label names that mark pull requests as under review. Unlike `exports.activity.pulls.needsReview.label`, these labels are never added or removed automatically.
+* `exports.activity.pulls.underReview.ignore`:
+  * **Type:** Boolean
+  * **Description:** Whether or not to mark issues as inactive if they reference pull requests under review.
 
 ## Miscellaneous
 * `exports.eventsDelay`:
