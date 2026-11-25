@@ -85,8 +85,8 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
   * **Description:** Whether or not to post a comment warning pull request authors when their pull request to `master` branch develops merge conflicts. If false, no pull requests will receive comments regarding merge conflicts.
     * Subject to `exports.eventsDelay`.
 * `exports.pulls.status.wip`:
-  * **Type:** String
-  * **Description:** Represents a string included in the title of a pull request to consider it as a work-in-progress (WIP); the pull requests' commits will not need to include proper issue references.
+  * **Type:** RegExp
+  * **Description:** Represents a regular expression that matches the title of a pull request to consider it as a work-in-progress (WIP), which moderation skips. If null, no pull requests are considered WIP.
 * `exports.pulls.status.size.labels`:
   * **Type:** Map\<string\>
   * **Description:** Represents a dictionary matching labels (specified as keys) to the minimum amount of changes required for the corresponding size label (specified as values). Map values should be sorted in ascending order.
@@ -108,6 +108,15 @@ Creates a network of "area" labels and GitHub teams to notify contributors about
       * `include`: Array\<string\>
       * `exclude`: Array\<string\>
   * **Description:** Whether or not labels from a referenced issue should be added to a pull request. If defined as an object, either (but not both) `include` or `exclude` keys must be specified as a representation of labels to include or exclude from being added to the pull request.
+
+### Moderation
+Checks ready pull requests from new contributors (authors with no commits in the repository) and lists what to fix in one comment, which is edited as the pull request changes. Draft pull requests are skipped, as are pull requests whose title matches `exports.pulls.status.wip`.
+* `exports.pulls.moderation.enabled`:
+  * **Type:** Boolean
+  * **Description:** Whether or not to check pull requests and post the moderation comment.
+* `exports.pulls.moderation.screenshots.paths`:
+  * **Type:** Array\<string\>
+  * **Description:** Represents an array of path prefixes for files that affect the user interface. Pull requests that change these files without an image or video in their description are asked for screenshots. If empty, pull requests are not checked for screenshots.
 
 ### Continuous integration
 * `exports.pulls.ci.travis`:
